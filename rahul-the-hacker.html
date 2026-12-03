@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAHUL THE HACKER | Ethical Hacker &amp; Security Researcher</title>
+<style>
+:root{--bg:#06080a;--panel:#0d1217;--line:#1b2630;--text:#c9d6dd;--dim:#6f8591;--g:#33ff9a;--a:#ffb454;--r:#ff5c6c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 "Courier New",ui-monospace,Menlo,Consolas,monospace;overflow-x:hidden}
+#rain{position:fixed;inset:0;z-index:0;opacity:.28;pointer-events:none}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+main,header,footer{position:relative;z-index:2}
+a{color:var(--g);text-decoration:none}
+a:hover,a:focus-visible{outline:1px solid var(--g);outline-offset:3px}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 5vw;background:rgba(6,8,10,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav b{color:var(--g)}
+nav ul{display:flex;gap:1.3rem;list-style:none;flex-wrap:wrap}
+nav li a{color:var(--dim)}nav li a:hover{color:var(--g)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 5vw}
+.hero{min-height:88vh;display:flex;align-items:center;padding:4rem 0}
+.term{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 0 60px rgba(51,255,154,.07)}
+.bar{display:flex;gap:7px;align-items:center;padding:.65rem 1rem;border-bottom:1px solid var(--line);color:var(--dim);font-size:.8rem}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.bar i:nth-child(1){background:var(--r)}.bar i:nth-child(2){background:var(--a)}.bar i:nth-child(3){background:var(--g)}
+.bar span{margin-left:.6rem}
+.body{padding:1.6rem clamp(1rem,4vw,2.4rem) 2.2rem}
+.p{color:var(--g)}.d{color:var(--dim)}
+h1{font-size:clamp(2.1rem,8.5vw,5rem);line-height:1.05;letter-spacing:.02em;color:#fff;margin:1.2rem 0 .6rem;text-shadow:0 0 18px rgba(51,255,154,.45);position:relative}
+h1:before,h1:after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+h1:before{color:var(--r);animation:gl 5s infinite steps(1);clip-path:inset(0 0 60% 0);text-shadow:none}
+h1:after{color:#4fd8ff;animation:gl2 5s infinite steps(1);clip-path:inset(60% 0 0 0);text-shadow:none}
+@keyframes gl{0%,92%,100%{transform:translate(0);opacity:0}93%{transform:translate(-4px,1px);opacity:.8}96%{transform:translate(3px,-1px);opacity:.8}}
+@keyframes gl2{0%,92%,100%{transform:translate(0);opacity:0}94%{transform:translate(4px,0);opacity:.8}97%{transform:translate(-3px,1px);opacity:.8}}
+.role{font-size:clamp(1rem,2.6vw,1.35rem);color:var(--a);min-height:1.8em}
+.cur{display:inline-block;width:.6ch;height:1.1em;background:var(--g);vertical-align:-.15em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn{padding:.7rem 1.3rem;border:1px solid var(--g);border-radius:4px;color:var(--g)}
+.btn.f{background:var(--g);color:#04110a;font-weight:bold}
+.btn:hover{box-shadow:0 0 18px rgba(51,255,154,.45)}
+section{padding:4.5rem 0;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;color:#fff;margin-bottom:1.6rem}
+h2:before{content:"$ ";color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--g);padding:1.2rem 1.3rem;border-radius:4px}
+.card h3{color:#fff;font-size:1.05rem;margin-bottom:.4rem}
+.card p{color:var(--dim);font-size:.93rem}
+.card.am{border-left-color:var(--a)}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem}
+@media(max-width:760px){.about{grid-template-columns:1fr}nav ul{display:none}}
+.stat{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:.45rem 0}
+.stat b{color:var(--g)}
+.skill{margin-bottom:1.1rem}
+.skill div{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:.3rem}
+.track{height:7px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--g),#4fd8ff);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.tags span{border:1px solid var(--line);padding:.2rem .7rem;border-radius:20px;font-size:.82rem;color:var(--dim)}
+.log{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.2rem;font-size:.9rem;overflow-x:auto}
+.log div{white-space:nowrap}
+.ok{color:var(--g)}.wn{color:var(--a)}
+form{display:grid;gap:1rem;max-width:560px}
+input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:.8rem 1rem;border-radius:4px;font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 2px rgba(51,255,154,.2)}
+button{cursor:pointer;font:inherit}
+#msg{color:var(--g);min-height:1.4em}
+footer{padding:2rem 5vw;text-align:center;color:var(--dim);font-size:.85rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;padding:2rem 0}
+.stats div{text-align:center;border:1px solid var(--line);background:var(--panel);padding:1.1rem .5rem;border-radius:6px}
+.stats b{display:block;font-size:2rem;color:var(--g);text-shadow:0 0 12px rgba(51,255,154,.4)}
+.stats span{color:var(--dim);font-size:.82rem}
+.steps{list-style:none;border-left:2px solid var(--line);margin-left:.5rem}
+.steps li{position:relative;padding:0 0 1.6rem 1.6rem}
+.steps li:before{content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--g)}
+.steps h3{color:#fff;font-size:1.02rem}.steps p{color:var(--dim);font-size:.93rem}
+.sev{display:inline-block;font-size:.75rem;padding:.05rem .55rem;border-radius:3px;margin-bottom:.6rem}
+.hi{background:rgba(255,92,108,.15);color:var(--r)}.md{background:rgba(255,180,84,.15);color:var(--a)}.lo{background:rgba(51,255,154,.12);color:var(--g)}
+.card small{display:block;margin-top:.7rem;color:var(--g);font-size:.8rem}
+details{background:var(--panel);border:1px solid var(--line);border-radius:4px;margin-bottom:.7rem}
+summary{cursor:pointer;padding:.9rem 1.1rem;color:#fff;list-style:none}
+summary:before{content:"+ ";color:var(--g)}details[open] summary:before{content:"- "}
+summary:focus-visible{outline:1px solid var(--g)}
+details p{padding:0 1.1rem 1rem;color:var(--dim);font-size:.93rem}
+.social{display:flex;justify-content:center;gap:1.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.cinfo{margin-bottom:1.5rem;color:var(--dim)}.cinfo b{color:var(--g)}
+
+.cv{width:100%;display:block;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.feed{margin-top:.8rem;font-size:.82rem;color:var(--dim);min-height:5.6em}
+.feed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cli{background:var(--panel);border:1px solid var(--line);border-radius:6px;height:340px;overflow-y:auto;padding:1rem;font-size:.9rem}
+.cli pre{font:inherit;white-space:pre-wrap;word-break:break-word}
+.cli .row{display:flex;gap:.5rem}
+.cli input{border:0;background:transparent;padding:0;color:#fff;flex:1;outline:none}
+.cli input:focus{box-shadow:none}
+.hint{color:var(--dim);font-size:.85rem;margin-top:.6rem}
+#gc:focus-visible{outline:2px solid var(--g)}
+.badge{display:inline-block;border:2px solid var(--g);color:var(--g);padding:.25rem 1rem;border-radius:4px;font-weight:bold;letter-spacing:.3em;font-size:clamp(.95rem,3vw,1.3rem);margin:.2rem 0 .8rem;box-shadow:0 0 16px rgba(51,255,154,.3),inset 0 0 12px rgba(51,255,154,.12)}
+
+html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+section{scroll-margin-top:60px}
+.btn,button,nav li a,summary,.card,.tags span{position:relative;overflow:hidden}
+.btn{display:inline-block;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(0) scale(.95);transition-duration:.08s}
+.btn:not(.f):hover{background:rgba(51,255,154,.12)}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(51,255,154,.12);border-color:var(--g)}
+.card:active{transform:translateY(-1px) scale(.985)}
+.tags span{transition:transform .25s,color .25s,border-color .25s,background .25s;cursor:default}
+.tags span:hover{transform:translateY(-3px);color:var(--g);border-color:var(--g);background:rgba(51,255,154,.08)}
+.stats div{transition:transform .3s,border-color .3s,box-shadow .3s}
+.stats div:hover{transform:translateY(-4px);border-color:var(--g);box-shadow:0 0 22px rgba(51,255,154,.15)}
+nav li a{padding:.15rem .1rem;transition:color .25s}
+nav li a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+nav li a:hover:after,nav li a.act:after{transform:scaleX(1)}
+nav li a.act{color:var(--g)}
+nav li a:active{transform:scale(.92)}
+summary{transition:background .25s,padding-left .25s}
+summary:hover{background:rgba(51,255,154,.06);padding-left:1.5rem}
+details{transition:border-color .3s}details[open],details:hover{border-color:var(--g)}
+input,textarea{transition:border-color .25s,box-shadow .25s,transform .25s}
+input:focus,textarea:focus{transform:translateY(-1px)}
+.rip{position:absolute;border-radius:50%;background:rgba(51,255,154,.38);transform:scale(0);animation:rp .65s ease-out forwards;pointer-events:none}
+.btn.f .rip{background:rgba(255,255,255,.55)}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+#msg{transition:opacity .4s}
+
+.tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.1rem;justify-content:center}
+.tb{background:transparent}
+.tb.on{background:var(--g);color:#04110a;font-weight:bold}
+.pad{display:flex;gap:.5rem;justify-content:center;margin-top:.9rem;flex-wrap:wrap}
+.pad button{background:var(--panel);border:1px solid var(--line);color:var(--g);padding:.65rem 1.1rem;border-radius:4px;min-width:3.2rem;transition:background .15s,color .15s,transform .1s}
+.pad button:active{background:var(--g);color:#04110a;transform:scale(.92)}
+#ac:focus-visible{outline:2px solid var(--g)}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<nav>
+  <b>&gt; RAHUL_THE_HACKER</b> <span style="color:var(--dim);font-size:.8rem">[ethical hacker]</span>
+  <ul>
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#services">services</a></li>
+    <li><a href="#map">map</a></li>
+    <li><a href="#cli">cli</a></li>
+    <li><a href="#game">game</a></li>
+    <li><a href="#arcade">arcade</a></li>
+    <li><a href="#process">process</a></li>
+    <li><a href="#work">work</a></li>
+    <li><a href="#certs">certs</a></li>
+    <li><a href="#faq">faq</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<header class="wrap hero">
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i><span>rahul@secure-lab: ~</span></div>
+    <div class="body">
+      <div><span class="p">rahul@secure-lab:~$</span> whoami</div>
+      <h1 data-t="RAHUL THE HACKER">RAHUL THE HACKER</h1>
+      <div class="badge">ETHICAL HACKER</div>
+      <div class="role"><span id="typed"></span><span class="cur"></span></div>
+      <p class="d" style="margin-top:1rem;max-width:60ch">Independent security consultant helping startups and growing businesses find and fix weaknesses in their web applications, APIs and networks before attackers do. Every engagement is authorized, documented and confidential.</p>
+      <div class="btns">
+        <a class="btn f" href="#contact">Request a security assessment</a>
+        <a class="btn" href="#work">View case studies</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap stats">
+  <div><b data-n="87">0</b><span>vulnerabilities responsibly disclosed</span></div>
+  <div><b data-n="24">0</b><span>client assessments completed</span></div>
+  <div><b data-n="31">0</b><span>CTF competitions entered</span></div>
+  <div><b data-n="100">0</b><span>% authorized work</span></div>
+</div>
+
+<section id="about"><div class="wrap">
+  <h2>cat about.txt</h2>
+  <div class="about">
+    <div>
+      <p>I'm Rahul, an ethical hacker and security researcher. I test web applications, APIs, networks and cloud environments the way a real attacker would, then explain each finding in plain language so your developers can fix it quickly.</p>
+      <p style="margin-top:1rem">I only test systems I have written permission to test, follow responsible disclosure when I find issues in public software, and sign an NDA before any engagement begins. Client data is encrypted and deleted when the project closes.</p>
+      <div class="tags"><span>OWASP Top 10</span><span>Bug Bounty</span><span>CTF Player</span><span>Red Team</span><span>Responsible Disclosure</span></div>
+    </div>
+    <div>
+      <div class="stat"><span>Role</span><b>Security Researcher</b></div>
+      <div class="stat"><span>Focus</span><b>Web &amp; Network</b></div>
+      <div class="stat"><span>Approach</span><b>Authorized only</b></div>
+      <div class="stat"><span>Status</span><b>Available</b></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>./skills --level</h2>
+  <div class="grid">
+    <div>
+      <div class="skill"><div><span>Web Application Testing</span><span>92%</span></div><div class="track"><div class="fill" data-w="92"></div></div></div>
+      <div class="skill"><div><span>Network Penetration Testing</span><span>88%</span></div><div class="track"><div class="fill" data-w="88"></div></div></div>
+      <div class="skill"><div><span>Linux &amp; Scripting (Python, Bash)</span><span>90%</span></div><div class="track"><div class="fill" data-w="90"></div></div></div>
+    </div>
+    <div>
+      <div class="skill"><div><span>OSINT &amp; Recon</span><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+      <div class="skill"><div><span>Cloud Security Review</span><span>78%</span></div><div class="track"><div class="fill" data-w="78"></div></div></div>
+      <div class="skill"><div><span>Digital Forensics</span><span>74%</span></div><div class="track"><div class="fill" data-w="74"></div></div></div>
+    </div>
+  </div>
+  <div class="tags"><span>Burp Suite</span><span>Nmap</span><span>Metasploit</span><span>Wireshark</span><span>Kali Linux</span><span>Ghidra</span><span>Nessus</span></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>ls services/</h2>
+  <div class="grid">
+    <div class="card"><h3>Penetration Testing</h3><p>Manual and tool-assisted testing of web applications, APIs, and internal or external networks, mapped to the OWASP Top 10 and ending in a prioritized remediation plan.</p></div>
+    <div class="card am"><h3>Vulnerability Assessment</h3><p>Recurring scans with manual validation to remove false positives, covering outdated software, weak configurations, and exposed services.</p></div>
+    <div class="card"><h3>Security Audit &amp; Review</h3><p>Review of source code, server hardening and cloud settings (AWS, Azure, GCP) against CIS benchmarks and your compliance requirements.</p></div>
+    <div class="card am"><h3>Security Awareness Training</h3><p>Live workshops and simulated phishing exercises that teach your staff to recognize and report social engineering attempts.</p></div>
+  </div>
+</div></section>
+
+<section id="map"><div class="wrap">
+  <h2>./threat-map --simulated</h2>
+  <canvas id="mc" class="cv" width="1000" height="470" aria-label="Animated world map with simulated blocked attacks"></canvas>
+  <div class="feed" id="feed" aria-live="off"></div>
+  <p class="hint">Simulated data for demonstration only. Blocked so far: <b id="blk" style="color:var(--g)">0</b></p>
+</div></section>
+
+<section id="cli"><div class="wrap">
+  <h2>ssh guest@rahul-lab</h2>
+  <div class="cli" id="cl"><pre id="out"></pre><div class="row"><span class="p">guest@rahul:~$</span><input id="in" autocomplete="off" spellcheck="false" aria-label="Terminal command"></div></div>
+  <p class="hint">Click the terminal and type <b>help</b>. Try: whoami, skills, theme amber, map, game.</p>
+</div></section>
+
+<section id="game"><div class="wrap">
+  <h2>./play neon-rider</h2>
+  <canvas id="gc" class="cv" width="720" height="240" tabindex="0" aria-label="Retro motorbike game. Press space or tap to jump."></canvas>
+  <p class="hint">Space, arrow up, or tap to jump over the firewalls. Score: <b id="sc" style="color:var(--g)">0</b> &nbsp; Best: <b id="hs" style="color:var(--a)">0</b></p>
+</div></section>
+
+<section id="arcade"><div class="wrap">
+  <h2>./arcade --select</h2>
+  <div class="tabs">
+    <button class="btn tb on" data-g="ttt">Tic Tac Toe</button><button class="btn tb" data-g="snake">Snake</button><button class="btn tb" data-g="car">Car Racer</button><button class="btn tb" data-g="shoot">Space Shooter</button>
+  </div>
+  <canvas id="ac" class="cv" width="480" height="360" tabindex="0" style="max-width:480px;margin:0 auto" aria-label="Arcade game canvas"></canvas>
+  <div class="pad" id="pad"><button data-k="ArrowLeft" aria-label="Left">&#9664;</button><button data-k="ArrowUp" aria-label="Up">&#9650;</button><button data-k="ArrowDown" aria-label="Down">&#9660;</button><button data-k="ArrowRight" aria-label="Right">&#9654;</button><button data-k="Space">FIRE</button></div>
+  <p class="hint" id="ah" style="text-align:center"></p>
+  <p class="hint" style="text-align:center">Score: <b id="as" style="color:var(--g)">0</b> &nbsp; Best: <b id="ab" style="color:var(--a)">0</b></p>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <h2>cat methodology.md</h2>
+  <ol class="steps">
+    <li><h3>1. Scoping &amp; authorization</h3><p>We agree on targets, rules of engagement, and testing windows in writing before anything starts.</p></li>
+    <li><h3>2. Reconnaissance</h3><p>Mapping domains, services, technologies, and exposed information the way a real attacker would.</p></li>
+    <li><h3>3. Vulnerability analysis &amp; exploitation</h3><p>Manual testing backed by scanners. Each finding is proven safely, with no damage or data loss.</p></li>
+    <li><h3>4. Reporting</h3><p>Findings ranked by severity, with proof, business impact, and exact steps to fix each one.</p></li>
+    <li><h3>5. Retest &amp; support</h3><p>Once you've patched, I retest to confirm every issue is closed and answer your developers' questions.</p></li>
+  </ol>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>tail -f activity.log</h2>
+  <div class="log" role="img" aria-label="Sample activity log">
+    <div><span class="ok">[+]</span> Engagement started: web app assessment (scope signed)</div>
+    <div><span class="ok">[+]</span> Recon complete: 14 endpoints mapped</div>
+    <div><span class="wn">[!]</span> Finding: broken access control (High), reported</div>
+    <div><span class="wn">[!]</span> Finding: outdated TLS configuration (Medium), reported</div>
+    <div><span class="ok">[+]</span> Fixes verified by retest</div>
+    <div><span class="ok">[+]</span> Final report delivered. Status: SECURE</div>
+  </div>
+  <div class="grid" style="margin-top:1.6rem">
+    <div class="card"><span class="sev hi">High</span><h3>E-commerce access control flaw</h3><p>An insecure direct object reference let any logged-in customer read other customers' order details by editing the order ID in a request. Server-side ownership checks now block it.</p><small>Tools: Burp Suite, Python</small></div>
+    <div class="card am"><span class="sev md">Medium</span><h3>Exposed admin panel</h3><p>A forgotten staging admin interface was reachable from the public internet with default credentials. It was taken offline and now sits behind an IP allowlist and MFA.</p><small>Tools: Nmap, ffuf</small></div>
+    <div class="card"><span class="sev lo">Low</span><h3>Missing security headers</h3><p>The application did not send headers such as X-Frame-Options and Content-Security-Policy, leaving it open to clickjacking. A hardened header policy was deployed.</p><small>Tools: curl, securityheaders</small></div>
+  </div>
+  <p class="d" style="margin-top:1rem;font-size:.85rem">Sample log and case studies for illustration. Replace with your real projects, CTF results, and certifications.</p>
+</div></section>
+
+<section id="certs"><div class="wrap">
+  <h2>ls certs/</h2>
+  <div class="grid">
+    <div class="card"><h3>CEH</h3><p>Certified Ethical Hacker</p></div>
+    <div class="card am"><h3>OSCP</h3><p>Offensive Security Certified Professional</p></div>
+    <div class="card"><h3>CompTIA Security+</h3><p>Core security foundations</p></div>
+    <div class="card am"><h3>TryHackMe / HackTheBox</h3><p>Top-ranked learner profiles and lab rooms</p></div>
+  </div>
+  <p class="d" style="margin-top:1rem;font-size:.85rem">Placeholders. List only the certifications you actually hold.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>man faq</h2>
+  <details><summary>Is your work legal?</summary><p>Yes. I only test systems I have written permission to test, under a signed scope and rules of engagement.</p></details>
+  <details><summary>How long does a penetration test take?</summary><p>Most small to mid-size web apps take 1 to 3 weeks, including the report and retest. Larger networks take longer.</p></details>
+  <details><summary>Will testing break my website?</summary><p>I avoid destructive techniques and agree on testing windows with you, so disruption is kept to a minimum.</p></details>
+  <details><summary>What do I receive at the end?</summary><p>A clear report with an executive summary, each finding ranked by severity, proof, and step-by-step fixes, plus a free retest.</p></details>
+  <details><summary>How much does it cost?</summary><p>Pricing is fixed per project and depends on the number of applications, endpoints and networks in scope. Send a short description and I'll reply with a written quote within one business day.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>./contact --secure</h2>
+  <p class="cinfo"><b>Email:</b> your-email@example.com &nbsp; <b>Response time:</b> within 24 hours &nbsp; <b>Location:</b> Remote, worldwide</p>
+  <form id="f">
+    <input id="n" placeholder="Your name" aria-label="Your name" required>
+    <input id="e" type="email" placeholder="Your email" aria-label="Your email" required>
+    <textarea id="m" rows="5" placeholder="What do you need tested or secured?" aria-label="Message" required></textarea>
+    <button class="btn f" type="submit">Send message</button>
+    <div id="msg" role="status"></div>
+  </form>
+</div></section>
+</main>
+
+<footer>
+  <div class="social"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">TryHackMe</a><a href="#">HackerOne</a><a href="#">Twitter / X</a></div>&copy; <span id="y"></span> RAHUL THE HACKER. Ethical hacking only. All testing is authorized.</footer>
+
+<script>
+// Typing roles
+const roles=["Ethical Hacker","Penetration Tester","Bug Bounty Hunter","Security Researcher"];
+const t=document.getElementById("typed");let ri=0,ci=0,del=false;
+(function tick(){
+  const w=roles[ri];
+  t.textContent="> "+w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(tick,85)}
+  else if(!del){del=true;setTimeout(tick,1500)}
+  else if(ci>0){ci--;setTimeout(tick,40)}
+  else{del=false;ri=(ri+1)%roles.length;setTimeout(tick,300)}
+})();
+
+// Skill bars on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+"%";io.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll(".fill").forEach(f=>io.observe(f));
+
+// Matrix rain
+(function(){
+const c=document.getElementById("rain"),x=c.getContext("2d"),F=16;let cols,y,v;
+function size(){c.width=innerWidth;c.height=innerHeight;cols=Math.ceil(c.width/F);y=Array.from({length:cols},()=>-Math.random()*60);v=Array.from({length:cols},()=>.35+Math.random()*.9)}
+size();addEventListener("resize",size);
+const ch="01アイウエオカキクケコサシスセソタチツテトナニヌネハヒフヘホマミムメモヤユヨラリルレロワ<>{}$#";
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+let last=0,col="#33ff9a",lc=0;
+function draw(t){
+ if(t-last>42){last=t;if(t-lc>1000){lc=t;col=getComputedStyle(document.documentElement).getPropertyValue("--g").trim()||col}
+  x.fillStyle="rgba(6,8,10,.09)";x.fillRect(0,0,c.width,c.height);x.font=F+"px monospace";
+  for(let i=0;i<cols;i++){const py=y[i]*F;
+   x.fillStyle=col;x.fillText(ch[Math.random()*ch.length|0],i*F,py-F);
+   x.fillStyle="#e6fff1";x.fillText(ch[Math.random()*ch.length|0],i*F,py);
+   y[i]+=v[i];if(py>c.height&&Math.random()>.975)y[i]=0}}
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+})();
+
+// ---- World map ----
+(function(){
+const cv=document.getElementById("mc"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const POLY=[
+[[-165,62],[-140,70],[-100,72],[-80,70],[-62,58],[-55,50],[-68,44],[-76,35],[-81,25],[-90,29],[-97,26],[-97,18],[-88,16],[-83,9],[-78,8],[-92,14],[-106,23],[-115,31],[-124,40],[-124,48],[-135,58],[-150,60]],
+[[-55,60],[-45,60],[-20,70],[-25,82],[-60,82],[-70,76]],
+[[-78,8],[-62,10],[-50,0],[-35,-6],[-40,-22],[-48,-28],[-58,-38],[-66,-46],[-70,-54],[-75,-48],[-72,-30],[-70,-18],[-81,-5]],
+[[-10,36],[-9,43],[-2,48],[-5,50],[5,54],[8,58],[5,62],[15,69],[28,71],[40,67],[40,55],[30,46],[28,41],[22,37],[12,38],[5,43],[-5,36]],
+[[-17,21],[-10,35],[10,37],[32,31],[35,28],[43,12],[51,12],[40,-3],[40,-15],[35,-25],[20,-35],[14,-25],[12,-5],[8,4],[-8,4],[-17,14]],
+[[28,41],[40,55],[40,67],[70,73],[110,77],[150,72],[180,68],[170,60],[140,52],[142,46],[130,42],[122,38],[122,30],[110,20],[106,10],[100,5],[103,1],[98,8],[92,22],[80,10],[73,18],[67,25],[57,25],[57,18],[44,12],[35,28],[35,36],[28,36]],
+[[114,-22],[131,-12],[142,-11],[153,-26],[150,-37],[138,-35],[115,-34]]];
+const C={NYC:[-74,40.7],LON:[-0.1,51.5],TYO:[139.7,35.7],SYD:[151.2,-33.9],SAO:[-46.6,-23.5],CPT:[18.4,-33.9],BOM:[72.9,19.1],SIN:[103.8,1.3],MOW:[37.6,55.7],LAX:[-118.2,34],DXB:[55.3,25.2]};
+const K=Object.keys(C),P=(o)=>[(o[0]+180)/360*W,(84-o[1])/142*H];
+function inside(poly,x,y){let r=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])r=!r}return r}
+const base=document.createElement("canvas");base.width=W;base.height=H;const b=base.getContext("2d");
+b.fillStyle="rgba(51,255,154,.3)";
+for(let lat=82;lat>-58;lat-=2.6)for(let lon=-178;lon<180;lon+=2.6){if(POLY.some(p=>inside(p,lon,lat))){const q=P([lon,lat]);b.fillRect(q[0],q[1],3,3)}}
+const T=["Port scan","SQL injection","Brute force","XSS payload","Bot traffic"];
+let arcs=[],feed=[],blocked=0;
+function spawn(){const a=K[Math.random()*K.length|0];let z=K[Math.random()*K.length|0];if(z===a)z=K[(K.indexOf(a)+1)%K.length];
+ arcs.push({a:P(C[a]),b:P(C[z]),t:0,v:.006+Math.random()*.006,n:a+" > "+z+"  "+T[Math.random()*T.length|0]})}
+function pt(r,t){const mx=(r.a[0]+r.b[0])/2,my=(r.a[1]+r.b[1])/2-Math.hypot(r.b[0]-r.a[0],r.b[1]-r.a[1])*.3,u=1-t;
+ return[u*u*r.a[0]+2*u*t*mx+t*t*r.b[0],u*u*r.a[1]+2*u*t*my+t*t*r.b[1]]}
+function done(r){blocked++;document.getElementById("blk").textContent=blocked;feed.unshift("[BLOCKED] "+r.n);feed=feed.slice(0,5);
+ document.getElementById("feed").innerHTML=feed.map(f=>"<div><span class='ok'>"+f.slice(0,9)+"</span>"+f.slice(9).replace(/</g,"&lt;")+"</div>").join("")}
+let vis=false;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function frame(now){
+ if(vis||still){g.clearRect(0,0,W,H);g.drawImage(base,0,0);
+  K.forEach((k,i)=>{const q=P(C[k]),r=3+Math.sin(now/400+i)*1.2;g.fillStyle="#ffb454";g.beginPath();g.arc(q[0],q[1],r,0,7);g.fill()});
+  if(!still){if(arcs.length<5&&Math.random()<.03)spawn();
+   arcs=arcs.filter(r=>{r.t+=r.v;if(r.t>=1){done(r);return false}
+    for(let s=Math.max(0,r.t-.3);s<r.t;s+=.02){const p=pt(r,s),a=(s-(r.t-.3))/.3;g.fillStyle="rgba(255,92,108,"+a.toFixed(2)+")";g.fillRect(p[0],p[1],2,2)}
+    const h=pt(r,r.t);g.fillStyle="#fff";g.beginPath();g.arc(h[0],h[1],2.5,0,7);g.fill();return true})}}
+ if(!still)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+
+// ---- CLI ----
+(function(){
+const out=document.getElementById("out"),inp=document.getElementById("in"),box=document.getElementById("cl");
+const hist=[];let hi=0;
+function say(t){out.appendChild(document.createTextNode(t+"\n"));box.scrollTop=box.scrollHeight}
+const cmds={
+ help:()=>"Commands: help, whoami, about, skills, services, certs, contact, ls, cat <file>, date, theme <green|amber|cyan|red>, matrix, map, game, arcade, clear",
+ whoami:()=>"rahul - ethical hacker, penetration tester, security researcher",
+ about:()=>"I find weaknesses in web apps, networks and cloud setups with written permission, then help fix them.",
+ skills:()=>"Web app testing | Network pentesting | Python & Bash | OSINT | Cloud security | Forensics",
+ services:()=>"1) Penetration testing  2) Vulnerability assessment  3) Security audit  4) Awareness training",
+ certs:()=>"CEH, OSCP, Security+ (placeholders - edit in the file)",
+ contact:()=>"Use the form below, or email your-email@example.com",
+ ls:()=>"about.txt  skills.txt  services.txt  notes.txt  secret.txt",
+ date:()=>new Date().toString(),
+ sudo:()=>"Nice try. rahul is not in the sudoers file. This incident will be reported.",
+ map:()=>{location.hash="#map";return"Opening threat map..."},
+ arcade:()=>{location.hash="#arcade";return"Opening arcade: tic tac toe, snake, car racer, space shooter."},
+ game:()=>{location.hash="#game";return"Starting neon-rider. Good luck!"},
+ clear:()=>{out.textContent="";return null},
+ matrix:()=>{const r=document.getElementById("rain");r.style.opacity=r.style.opacity==="0.6"?".28":"0.6";return"Matrix rain intensity toggled."},
+ theme:a=>{const m={green:"#33ff9a",amber:"#ffb454",cyan:"#4fd8ff",red:"#ff5c6c"};if(!m[a])return"Usage: theme <green|amber|cyan|red>";document.documentElement.style.setProperty("--g",m[a]);return"Theme set to "+a+"."},
+ cat:a=>({"about.txt":"Ethical hacker. Authorized testing only.","skills.txt":"See: skills","services.txt":"See: services","notes.txt":"Always get written permission first.","secret.txt":"You found it! Real hackers read the source too."})[a]||"cat: "+(a||"missing file")+": No such file"
+};
+say("Welcome to rahul-lab. Type 'help' to begin.");
+inp.addEventListener("keydown",e=>{
+ if(e.key==="Enter"){const v=inp.value.trim();inp.value="";say("guest@rahul:~$ "+v);if(!v)return;hist.push(v);hi=hist.length;
+  const [c,...r]=v.split(/\s+/),f=cmds[c.toLowerCase()];const o=f?f(r.join(" ").toLowerCase()):"command not found: "+c+". Type 'help'.";if(o!==null)say(o)}
+ else if(e.key==="ArrowUp"){e.preventDefault();if(hi>0)inp.value=hist[--hi]}
+ else if(e.key==="ArrowDown"){e.preventDefault();inp.value=hi<hist.length-1?hist[++hi]:"";hi=Math.min(hi+1,hist.length)}});
+box.addEventListener("click",()=>inp.focus());
+})();
+
+// ---- Neon Rider game ----
+(function(){
+const cv=document.getElementById("gc"),g=cv.getContext("2d"),W=cv.width,H=cv.height,GY=190;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let y,vy,obs,sp,score,run,over,best=0,fr,nx,vis=false;
+function reset(){y=GY;vy=0;obs=[];sp=5;score=0;fr=0;nx=60;over=false;run=true}
+function jump(){if(over){reset();return}if(!run){reset();return}if(y>=GY){vy=-12.5}}
+cv.addEventListener("pointerdown",e=>{e.preventDefault();cv.focus();jump()});
+cv.addEventListener("keydown",e=>{if(e.code==="Space"||e.key==="ArrowUp"){e.preventDefault();jump()}});
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+function bike(){const gc=css("--g"),w=fr*.5;g.strokeStyle=gc;g.fillStyle=gc;g.lineWidth=3;
+ [62,100].forEach(x=>{g.beginPath();g.arc(x,y-11,11,0,7);g.stroke();g.beginPath();g.moveTo(x,y-11);g.lineTo(x+11*Math.cos(w),y-11+11*Math.sin(w));g.stroke()});
+ g.beginPath();g.moveTo(62,y-11);g.lineTo(78,y-30);g.lineTo(96,y-30);g.lineTo(100,y-11);g.moveTo(78,y-30);g.lineTo(74,y-38);g.stroke();
+ g.fillRect(80,y-48,12,16);g.fillRect(90,y-44,8,8);g.fillStyle="#fff";g.fillRect(94,y-46,6,5)}
+function loop(){
+ if(vis){g.fillStyle="#0d1217";g.fillRect(0,0,W,H);
+  g.strokeStyle="rgba(51,255,154,.12)";g.lineWidth=1;for(let i=0;i<W;i+=40){const x=(i-(fr*sp*.3)%40);g.beginPath();g.moveTo(x,GY+2);g.lineTo(x-30,H);g.stroke()}
+  g.strokeStyle=css("--g");g.lineWidth=2;g.beginPath();g.moveTo(0,GY+1);g.lineTo(W,GY+1);g.stroke();
+  if(run&&!over){fr++;vy+=.7;y=Math.min(GY,y+vy);if(y>=GY)vy=0;nx--;
+   if(nx<=0){const h=26+Math.random()*26|0;obs.push({x:W,w:20+Math.random()*14|0,h});nx=Math.max(38,(70+Math.random()*60|0)-sp*3)}
+   obs.forEach(o=>o.x-=sp);obs=obs.filter(o=>o.x>-50);sp=Math.min(11,5+score/400);score++;
+   obs.forEach(o=>{if(o.x<104&&o.x+o.w>58&&y>GY-o.h+4){over=true;best=Math.max(best,score>>3);document.getElementById("hs").textContent=best}});
+   document.getElementById("sc").textContent=score>>3}
+  obs.forEach(o=>{g.fillStyle="rgba(255,92,108,.2)";g.strokeStyle="#ff5c6c";g.lineWidth=2;g.fillRect(o.x,GY-o.h,o.w,o.h);g.strokeRect(o.x,GY-o.h,o.w,o.h);g.fillStyle="#ff5c6c";g.font="bold 14px monospace";g.fillText("!",o.x+o.w/2-3,GY-o.h/2+5)});
+  bike();g.font="16px monospace";g.textAlign="center";
+  if(!run){g.fillStyle="#fff";g.fillText("NEON RIDER - tap or press SPACE to start",W/2,100)}
+  if(over){g.fillStyle="#ff5c6c";g.fillText("FIREWALL HIT! Score "+(score>>3)+" - tap to retry",W/2,100)}
+  g.textAlign="left"}
+ requestAnimationFrame(loop)}
+reset();run=false;loop();
+})();
+
+// ---- Motion: ripple, reveal, scroll-spy, smooth accordion ----
+(function(){
+document.addEventListener("pointerdown",e=>{const t=e.target.closest(".btn,button,nav li a,summary,.card,.tags span");if(!t)return;
+ const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,sp=document.createElement("span");sp.className="rip";
+ sp.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";
+ t.appendChild(sp);setTimeout(()=>sp.remove(),700)});
+const rv=document.querySelectorAll(".card,.stats div,.steps li,.log,details,.about>div,.cv,.cli,form,h2");
+rv.forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%4)*90+"ms"});
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target);setTimeout(()=>e.target.style.transitionDelay="0ms",900)}}),{threshold:.12});
+rv.forEach(el=>ro.observe(el));
+const links=[...document.querySelectorAll("nav li a")];
+const so2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section[id]").forEach(x=>so2.observe(x));
+document.querySelectorAll("details").forEach(d=>{const s=d.querySelector("summary");
+ s.addEventListener("click",e=>{e.preventDefault();if(d.dataset.busy)return;d.dataset.busy=1;d.style.overflow="hidden";
+  const h0=d.offsetHeight,sh=s.offsetHeight;let a;
+  if(d.open){a=d.animate({height:[h0+"px",sh+"px"]},{duration:320,easing:"cubic-bezier(.2,.8,.2,1)",fill:"forwards"});a.onfinish=()=>{d.open=false;a.cancel();d.style.overflow="";delete d.dataset.busy}}
+  else{d.open=true;const h1=d.offsetHeight;a=d.animate({height:[sh+"px",h1+"px"]},{duration:320,easing:"cubic-bezier(.2,.8,.2,1)"});a.onfinish=()=>{d.style.overflow="";delete d.dataset.busy}}})});
+})();
+
+// ---- Arcade ----
+(function(){
+const cv=document.getElementById("ac"),g=cv.getContext("2d"),W=480,H=360,$=id=>document.getElementById(id);
+const gcol=()=>getComputedStyle(document.documentElement).getPropertyValue("--g").trim()||"#33ff9a";
+const K={},best={ttt:0,snake:0,car:0,shoot:0},cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+let cur,name="ttt",vis=false;
+const hint={ttt:"Click a square to place X. Beat the computer, which plays O.",snake:"Arrow keys or WASD to steer. Eat the red blocks and avoid walls and your own tail.",car:"Left and right arrows or drag to dodge the traffic.",shoot:"Arrows to move, Space to shoot (or drag and hold). Destroy the bugs before they land."};
+const pads={ttt:[],snake:["ArrowLeft","ArrowUp","ArrowDown","ArrowRight"],car:["ArrowLeft","ArrowRight"],shoot:["ArrowLeft","ArrowRight","Space"]};
+const KM={KeyA:"ArrowLeft",KeyD:"ArrowRight",KeyW:"ArrowUp",KeyS:"ArrowDown"};
+function setScore(v){$("as").textContent=v;if(v>best[name]){best[name]=v;$("ab").textContent=v}}
+function msg(a,b){g.fillStyle="rgba(6,8,10,.78)";g.fillRect(0,H/2-44,W,88);g.textAlign="center";g.fillStyle="#fff";g.font="bold 20px monospace";g.fillText(a,W/2,H/2-6);g.fillStyle="#6f8591";g.font="14px monospace";g.fillText(b,W/2,H/2+20);g.textAlign="left"}
+cv.addEventListener("keydown",e=>{const k=KM[e.code]||e.code;if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"].includes(k)){e.preventDefault();K[k]=1;cur.key&&cur.key(k)}});
+cv.addEventListener("keyup",e=>{K[KM[e.code]||e.code]=0});
+document.querySelectorAll("#pad button").forEach(b=>{const k=b.dataset.k;b.addEventListener("pointerdown",e=>{e.preventDefault();K[k]=1;cur.key&&cur.key(k)});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>K[k]=0))});
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+cv.addEventListener("pointerdown",e=>{cv.focus();const p=pos(e);cur.ptr&&cur.ptr(p[0],p[1],1)});
+cv.addEventListener("pointermove",e=>{const p=pos(e);cur.ptr&&cur.ptr(p[0],p[1],0)});
+["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>{K.Space=0}));
+
+// Tic Tac Toe
+const ttt=(()=>{let b,over,line,t={x:0,o:0,d:0};
+const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const win=b=>{for(const l of L)if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[0]]===b[l[2]])return l;return null};
+function mm(b,p){const w=win(b);if(w)return b[w[0]]==="O"?1:-1;if(b.every(Boolean))return 0;let r=p==="O"?-9:9;
+ for(let i=0;i<9;i++)if(!b[i]){b[i]=p;const v=mm(b,p==="O"?"X":"O");b[i]=0;r=p==="O"?Math.max(r,v):Math.min(r,v)}return r}
+function ai(){const e=[];for(let i=0;i<9;i++)if(!b[i])e.push(i);if(Math.random()<.25)return e[Math.random()*e.length|0];
+ let bi=e[0],bv=-9;e.forEach(i=>{b[i]="O";const v=mm(b,"X");b[i]=0;if(v>bv){bv=v;bi=i}});return bi}
+function end(){line=win(b);if(line){over=b[line[0]];t[over.toLowerCase()]++}else if(b.every(Boolean)){over="D";t.d++}if(over)setScore(t.x)}
+return{init(){b=Array(9).fill(0);over=0;line=null},
+ ptr(x,y,d){if(!d)return;if(over){this.init();return}if(x<90||x>=390||y<30||y>=330)return;const i=((y-30)/100|0)*3+((x-90)/100|0);if(b[i])return;b[i]="X";end();if(!over){b[ai()]="O";end()}},
+ step(){},
+ draw(){g.strokeStyle="#24323d";g.lineWidth=3;for(let i=1;i<3;i++){g.beginPath();g.moveTo(90+i*100,30);g.lineTo(90+i*100,330);g.moveTo(90,30+i*100);g.lineTo(390,30+i*100);g.stroke()}
+  b.forEach((m,i)=>{const cx=140+(i%3)*100,cy=80+(i/3|0)*100;g.lineWidth=6;if(m==="X"){g.strokeStyle=gcol();g.beginPath();g.moveTo(cx-26,cy-26);g.lineTo(cx+26,cy+26);g.moveTo(cx+26,cy-26);g.lineTo(cx-26,cy+26);g.stroke()}else if(m==="O"){g.strokeStyle="#ffb454";g.beginPath();g.arc(cx,cy,30,0,7);g.stroke()}});
+  if(line){const a=line[0],z=line[2];g.strokeStyle="#ff5c6c";g.lineWidth=5;g.beginPath();g.moveTo(140+(a%3)*100,80+(a/3|0)*100);g.lineTo(140+(z%3)*100,80+(z/3|0)*100);g.stroke()}
+  g.fillStyle="#6f8591";g.font="14px monospace";g.fillText("You (X) "+t.x+"   CPU (O) "+t.o+"   Draws "+t.d,10,20);
+  if(over)msg(over==="D"?"DRAW":over==="X"?"YOU WIN!":"CPU WINS","Click anywhere to play again")}}})();
+
+// Snake
+const snake=(()=>{let s,d,nd,f,sc,over,run,acc;const C=20,GW=24,GH=18;
+function food(){do{f=[Math.random()*GW|0,Math.random()*GH|0]}while(s.some(p=>p[0]===f[0]&&p[1]===f[1]))}
+return{init(){s=[[10,9],[9,9],[8,9]];d=[1,0];nd=d;sc=0;over=0;run=0;acc=0;food();setScore(0)},
+ key(k){const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];if(!m)return;if(over){this.init();return}run=1;if(m[0]!==-d[0]||m[1]!==-d[1])nd=m},
+ ptr(x,y,dn){if(!dn)return;const dx=x-(s[0][0]*C+10),dy=y-(s[0][1]*C+10);this.key(Math.abs(dx)>Math.abs(dy)?(dx>0?"ArrowRight":"ArrowLeft"):(dy>0?"ArrowDown":"ArrowUp"))},
+ step(dt){if(!run||over)return;acc+=dt;if(acc<Math.max(55,125-sc*3))return;acc=0;d=nd;const h=[s[0][0]+d[0],s[0][1]+d[1]];
+  if(h[0]<0||h[1]<0||h[0]>=GW||h[1]>=GH||s.some(p=>p[0]===h[0]&&p[1]===h[1])){over=1;return}
+  s.unshift(h);if(h[0]===f[0]&&h[1]===f[1]){sc++;setScore(sc);food()}else s.pop()},
+ draw(){g.strokeStyle="rgba(255,255,255,.04)";g.lineWidth=1;for(let i=0;i<=GW;i++){g.beginPath();g.moveTo(i*C,0);g.lineTo(i*C,H);g.stroke()}for(let i=0;i<=GH;i++){g.beginPath();g.moveTo(0,i*C);g.lineTo(W,i*C);g.stroke()}
+  g.fillStyle="#ff5c6c";g.fillRect(f[0]*C+3,f[1]*C+3,C-6,C-6);
+  s.forEach((p,i)=>{g.fillStyle=i?gcol():"#e6fff1";g.fillRect(p[0]*C+1,p[1]*C+1,C-2,C-2)});
+  if(!run)msg("SNAKE","Press an arrow key or tap to start");if(over)msg("GAME OVER  Score "+sc,"Press an arrow key or tap to retry")}}})();
+
+// Car racer
+const car=(()=>{let px,en,sp,sc,over,run,fr,nx;const RX=120,RW=240,CC=["#ff5c6c","#ffb454","#4fd8ff","#c792ea"];
+function cs(x,y,c){g.fillStyle=c;g.fillRect(x-18,y-32,36,64);g.fillStyle="#0d1217";g.fillRect(x-13,y-18,26,14);g.fillRect(x-13,y+8,26,9);g.fillStyle="#fff";g.fillRect(x-16,y-32,6,4);g.fillRect(x+10,y-32,6,4)}
+return{init(){px=W/2;en=[];sp=4;sc=0;over=0;run=0;fr=0;nx=40;setScore(0)},
+ key(){if(over)this.init();else run=1},
+ ptr(x,y,dn){if(dn){if(over){this.init();return}run=1}if(run&&!over)px=cl(x,RX+22,RX+RW-22)},
+ step(){if(!run||over)return;fr++;if(K.ArrowLeft)px-=6;if(K.ArrowRight)px+=6;px=cl(px,RX+22,RX+RW-22);
+  if(--nx<=0){en.push({x:RX+24+Math.random()*(RW-48),y:-40,c:CC[Math.random()*4|0]});nx=Math.max(20,58-sc/3|0)}
+  en.forEach(e=>e.y+=sp);en=en.filter(e=>{if(e.y>H+50){sc++;setScore(sc);return false}return true});sp=Math.min(11,4+sc/10);
+  if(en.some(e=>Math.abs(e.x-px)<34&&Math.abs(e.y-(H-50))<62))over=1},
+ draw(){g.fillStyle="#08110d";g.fillRect(0,0,W,H);g.fillStyle="#141c22";g.fillRect(RX,0,RW,H);g.fillStyle=gcol();g.fillRect(RX-3,0,3,H);g.fillRect(RX+RW,0,3,H);
+  g.fillStyle="#6f8591";for(let i=-1;i<8;i++){const yy=(i*50+(fr*sp)%50);g.fillRect(RX+RW/2-2,yy,4,28)}
+  en.forEach(e=>cs(e.x,e.y,e.c));cs(px,H-50,gcol());
+  if(!run)msg("CAR RACER","Press an arrow key or tap to start");if(over)msg("CRASH!  Cars passed: "+sc,"Press a key or tap to retry")}}})();
+
+// Space shooter
+const shoot=(()=>{let px,bl,en,eb,sc,lv,over,run,cd,dir,wave,stars=Array.from({length:40},()=>[Math.random()*W,Math.random()*H,.5+Math.random()*1.5]);
+function spawn(){en=[];for(let r=0;r<3;r++)for(let c=0;c<7;c++)en.push({x:70+c*52,y:40+r*38})}
+return{init(){px=W/2;bl=[];eb=[];sc=0;lv=3;over=0;run=0;cd=0;dir=1;wave=1;spawn();setScore(0)},
+ key(k){if(over){this.init();return}run=1},
+ ptr(x,y,dn){if(dn){if(over){this.init();return}run=1;K.Space=1}if(run&&!over)px=cl(x,20,W-20)},
+ step(dt){stars.forEach(s=>{s[1]+=s[2];if(s[1]>H)s[1]=0});if(!run||over)return;
+  if(K.ArrowLeft)px-=6;if(K.ArrowRight)px+=6;px=cl(px,20,W-20);cd-=dt;if(K.Space&&cd<=0){bl.push({x:px,y:H-50});cd=230}
+  bl.forEach(b=>b.y-=9);bl=bl.filter(b=>b.y>-10);
+  const sp=(.6+wave*.25)*dir;en.forEach(e=>e.x+=sp);if(en.some(e=>e.x>W-24||e.x<24)){dir=-dir;en.forEach(e=>e.y+=14)}
+  if(en.length&&Math.random()<.012+wave*.003){const e=en[Math.random()*en.length|0];eb.push({x:e.x,y:e.y+10})}
+  eb.forEach(b=>b.y+=3.5+wave*.3);
+  bl=bl.filter(b=>{const i=en.findIndex(e=>Math.abs(e.x-b.x)<18&&Math.abs(e.y-b.y)<14);if(i>=0){en.splice(i,1);sc+=10;setScore(sc);return false}return true});
+  eb=eb.filter(b=>{if(b.y>H-40&&b.y<H-14&&Math.abs(b.x-px)<18){lv--;return false}return b.y<H});
+  en=en.filter(e=>{if(e.y>H-70){lv--;return false}return true});
+  if(!en.length){wave++;spawn()}if(lv<=0)over=1},
+ draw(){g.fillStyle="#fff";stars.forEach(s=>g.fillRect(s[0],s[1],s[2],s[2]));
+  en.forEach(e=>{g.fillStyle="#ff5c6c";g.fillRect(e.x-14,e.y-8,28,16);g.fillRect(e.x-18,e.y-2,6,10);g.fillRect(e.x+12,e.y-2,6,10);g.fillStyle="#06080a";g.fillRect(e.x-8,e.y-3,5,5);g.fillRect(e.x+3,e.y-3,5,5)});
+  g.fillStyle="#fff";bl.forEach(b=>g.fillRect(b.x-2,b.y,4,12));g.fillStyle="#ffb454";eb.forEach(b=>g.fillRect(b.x-2,b.y,4,10));
+  g.fillStyle=gcol();g.beginPath();g.moveTo(px,H-60);g.lineTo(px+18,H-28);g.lineTo(px-18,H-28);g.fill();g.fillRect(px-4,H-30,8,8);
+  g.fillStyle="#6f8591";g.font="14px monospace";g.fillText("Lives "+lv+"   Wave "+wave,10,20);
+  if(!run)msg("SPACE SHOOTER","Press Space or tap to start");if(over)msg("GAME OVER  Score "+sc,"Press a key or tap to retry")}}})();
+
+const games={ttt,snake,car,shoot};
+function select(n){name=n;cur=games[n];Object.keys(K).forEach(k=>K[k]=0);cur.init();$("as").textContent=0;$("ab").textContent=best[n];$("ah").textContent=hint[n];
+ document.querySelectorAll(".tb").forEach(b=>b.classList.toggle("on",b.dataset.g===n));
+ document.querySelectorAll("#pad button").forEach(b=>b.style.display=pads[n].includes(b.dataset.k)?"":"none");$("pad").style.display=pads[n].length?"":"none"}
+document.querySelectorAll(".tb").forEach(b=>b.addEventListener("click",()=>{select(b.dataset.g);cv.focus({preventScroll:true})}));
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+let last=0;(function loop(t){const dt=Math.min(50,t-last);last=t;if(vis){g.fillStyle="#0d1217";g.fillRect(0,0,W,H);cur.step(dt);cur.draw()}requestAnimationFrame(loop)})(0);
+select("ttt");
+})();
+
+// Count-up stats
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;so.unobserve(e.target);const n=+e.target.dataset.n;let v=0;const st=Math.max(1,Math.ceil(n/50));const id=setInterval(()=>{v=Math.min(n,v+st);e.target.textContent=v+(n>=100&&n!==100?"+":"");if(v>=n)clearInterval(id)},30)}),{threshold:.6});
+document.querySelectorAll("[data-n]").forEach(b=>so.observe(b));
+
+// Contact form: opens the visitor's email app. Change the address below.
+const OWNER_EMAIL="your-email@example.com";
+document.getElementById("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=document.getElementById("n").value,em=document.getElementById("e").value,m=document.getElementById("m").value;
+  location.href="mailto:"+OWNER_EMAIL+"?subject="+encodeURIComponent("Security inquiry from "+n)+"&body="+encodeURIComponent(m+"\n\nReply to: "+em);
+  document.getElementById("msg").textContent="[+] Opening your email app...";
+});
+document.getElementById("y").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
